@@ -1,0 +1,10 @@
+# cd sets directory to where the files of interest are
+cd ~/PBC450_2025/soil_metagenomics/20251107_1254_MN29288_FBE86142_e0306a7f/pod5/demux/
+#Run Nanoplot on Barcode 20
+NanoPlot -o barcode20_np --fastq e0306a7f-0f47-436a-bfef-23e64d0532f5_SQK-RBK114-24_barcode20.fastq
+#Run the scp on laptop, not the curie terminal. This is to save the nanoplot for barcode 20
+scp -r ila4174@10.2.0.53:/home/ila4174/PBC450_2025/soil_metagenomics/20251107_1254_MN29288_FBE86142_e0306a7f/pod5/demux/barcode20_np .
+#Run nextflow for barcode 20
+nextflow run epi2me-labs/wf-metagenomics --fastq e0306a7f-0f47-436a-bfef-23e64d0532f5_SQK-RBK114-24_barcode20.fastq --out_dir barcode20_metagen
+#Run the scp on laptop, not the curie terminal This is to save the nextflow for barcode 20
+scp -r ila4174@10.2.0.53:/home/ila4174/PBC450_2025/soil_metagenomics/20251107_1254_MN29288_FBE86142_e0306a7f/pod5/demux/barcode20_metagen .
